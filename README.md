@@ -45,19 +45,19 @@ WindowsAutomationDemo/
 如果执行 `docker pull` 时出现 DNS 超时或连接拒绝，在 Docker Desktop 中配置镜像：
 
 1. 打开 **Docker Desktop** → **Settings**（齿轮图标）
+
 2. 进入 **General** → **Docker Engine**
+
 3. 将内容替换为以下 JSON（添加 `"registry-mirrors"` 数组）：
    ```json
    {
      "registry-mirrors": [
-       "https://docker.m.daocloud.io",
-       "https://mirror.ccs.tencentyun.com",
-       "https://repo.huaweicloud.com/docker"
+       "https://docker.xuanyuan.me"
      ]
    }
    ```
+   
 4. 点击右下角 **Apply & Restart**
-5. 验证：执行 `docker pull hello-world` → 应打印 `Hello from Docker!`
 
 ## 分步构建指南
 
