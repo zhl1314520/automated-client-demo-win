@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <!-- Global C# version -->
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- No warnings for this demo -->
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="WpfClient.Automation.Tests" />
+  </ItemGroup>
+</Project>

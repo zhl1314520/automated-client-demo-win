@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon Condition="false">App.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>WpfClient</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- No NuGet packages needed for a pure WPF app -->
+  </ItemGroup>
+
+</Project>
