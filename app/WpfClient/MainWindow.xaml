@@ -79,27 +79,6 @@
             </Setter>
         </Style>
 
-        <!-- Card panel style -->
-        <Style x:Key="CardStyle">
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="#E0E0E0"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="Padding" Value="16"/>
-            <Setter Property="CornerRadius" Value="4"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Panel">
-                        <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
-                                Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
-                            <Padding>
-                                <ContentPresenter/>
-                            </Padding>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
         <!-- Section header style -->
         <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="16"/>
@@ -139,7 +118,7 @@
                         x:Name="BtnFileManagerPage" Click="NavigateToPage" Margin="8,2"/>
                 <Button Content="Dialogs"        Style="{StaticResource NavButtonStyle}" Tag="False"
                         x:Name="BtnDialogPage" Click="NavigateToPage" Margin="8,2"/>
-                <Button Content="Multi-step Form"Style="{StaticResource NavButtonStyle}" Tag="False"
+                <Button Content="Multi-step Form" Style="{StaticResource NavButtonStyle}" Tag="False"
                         x:Name="BtnWizardPage" Click="NavigateToPage" Margin="8,2"/>
             </StackPanel>
         </Border>

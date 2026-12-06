@@ -1,3 +1,8 @@
+using System.Windows;
+using System.Windows.Threading;
+
+namespace WpfClient;
+
 /// <summary>
 /// Interaction logic for App.xaml
 /// </summary>
@@ -6,9 +11,9 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-
-        var mainWindow = new MainWindow();
-        mainWindow.Show();
+        // StartupUri in App.xaml already creates and shows MainWindow.
+        // Here we only wire up a global unhandled-exception guard.
+        DispatcherUnhandledException += OnDispatcherUnhandledException;
     }
 
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)

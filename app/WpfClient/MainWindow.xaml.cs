@@ -53,8 +53,8 @@ public partial class MainWindow : Window
 
         // Tabs
         var tabGroup = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 16) };
-        Button loginTab = new Button { Content = "Login", Padding = new Thickness(16, 6), Background = Brushes.Blue, Foreground = Brushes.White };
-        Button regTab = new Button { Content = "Register", Padding = new Thickness(16, 6), Background = Brushes.LightGray, Foreground = Brushes.Black };
+        Button loginTab = new Button { Content = "Login", Padding = new Thickness(16, 6, 16, 6), Background = Brushes.Blue, Foreground = Brushes.White };
+        Button regTab = new Button { Content = "Register", Padding = new Thickness(16, 6, 16, 6), Background = Brushes.LightGray, Foreground = Brushes.Black };
         tabGroup.Children.Add(loginTab);
         tabGroup.Children.Add(regTab);
         panel.Children.Add(tabGroup);
@@ -157,7 +157,7 @@ public partial class MainWindow : Window
 
         // Toolbar
         var toolbar = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 12) };
-        toolbar.Children.Add(new TextBlock { Text = "Search:", Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = Center, FontSize = 13 });
+        toolbar.Children.Add(new TextBlock { Text = "Search:", Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center, FontSize = 13 });
         TextBox txtSearch = new TextBox { Name = "txtSearch", MinWidth = 200, Margin = new Thickness(0, 0, 12, 0) };
         toolbar.Children.Add(txtSearch);
 
@@ -175,7 +175,7 @@ public partial class MainWindow : Window
         DataGrid grdData = new DataGrid
         {
             Name = "grdData", IsReadOnly = true, AutoGenerateColumns = false, CanUserAddRows = false,
-            SelectionMode = Extended, RowHeight = 30, Margin = new Thickness(0, 0, 0, 12)
+            SelectionMode = DataGridSelectionMode.Extended, RowHeight = 30, Margin = new Thickness(0, 0, 0, 12)
         };
         grdData.Columns.Add(new DataGridTextColumn { Header = "ID", Binding = new Binding("Id"), Width = 60 });
         grdData.Columns.Add(new DataGridTextColumn { Header = "Name", Binding = new Binding("Name"), Width = 200 });
@@ -196,11 +196,11 @@ public partial class MainWindow : Window
 
         // Footer actions
         var footer = new StackPanel { Orientation = Orientation.Horizontal };
-        footer.Children.Add(new TextBlock { Text = "Page 1 of 1  ", VerticalAlignment = Center });
-        footer.Children.Add(new Button { Content = "<<", Padding = new Thickness(8, 4), Margin = new Thickness(0, 0, 4, 0) });
-        footer.Children.Add(new Button { Content = "<", Padding = new Thickness(8, 4), Margin = new Thickness(0, 0, 12, 0) });
-        footer.Children.Add(new Button { Content = ">", Padding = new Thickness(8, 4), Margin = new Thickness(0, 0, 12, 0) });
-        footer.Children.Add(new Button { Content = ">>", Padding = new Thickness(8, 4) });
+        footer.Children.Add(new TextBlock { Text = "Page 1 of 1  ", VerticalAlignment = VerticalAlignment.Center });
+        footer.Children.Add(new Button { Content = "<<", Padding = new Thickness(8, 4, 8, 4), Margin = new Thickness(0, 0, 4, 0) });
+        footer.Children.Add(new Button { Content = "<", Padding = new Thickness(8, 4, 8, 4), Margin = new Thickness(0, 0, 12, 0) });
+        footer.Children.Add(new Button { Content = ">", Padding = new Thickness(8, 4, 8, 4), Margin = new Thickness(0, 0, 12, 0) });
+        footer.Children.Add(new Button { Content = ">>", Padding = new Thickness(8, 4, 8, 4) });
         panel.Children.Add(footer);
 
         return panel;
@@ -232,7 +232,7 @@ public partial class MainWindow : Window
         Slider slFontSize = new Slider
         {
             Name = "slFontSize", Minimum = 10, Maximum = 24, Value = 14, IsSnapToTickEnabled = true, TickFrequency = 2,
-            TickPlacement = BottomRight, Width = 300, HorizontalAlignment = HorizontalAlignment.Left
+            TickPlacement = System.Windows.Controls.Primitives.TickPlacement.BottomRight, Width = 300, HorizontalAlignment = HorizontalAlignment.Left
         };
         TextBlock lblFontSize = new TextBlock { Name = "lblFontSize", Text = "14", Width = 30, Margin = new Thickness(8, 0, 0, 0) };
         slFontSize.ValueChanged += (s, e) => lblFontSize.Text = ((int)e.NewValue).ToString();
@@ -288,7 +288,7 @@ public partial class MainWindow : Window
         Border bdDropZone = new Border
         {
             Name = "bdDropZone", BorderBrush = Brushes.Gray, BorderThickness = new Thickness(2),
-            Padding = new Thickness(32, 20), CornerRadius = new CornerRadius(4),
+            Padding = new Thickness(32, 20, 32, 20), CornerRadius = new CornerRadius(4),
             HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0, 0, 0, 16), MinHeight = 100
         };
         bdDropZone.Child = new TextBlock
@@ -337,7 +337,7 @@ public partial class MainWindow : Window
         {
             var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 4, 0, 2) };
             row.Children.Add(new TextBlock { Text = $"[FILE] {file}", Margin = new Thickness(0, 0, 12, 0), FontSize = 13 });
-            row.Children.Add(new Button { Content = "X", Padding = new Thickness(6, 2), Style = (Style)FindResource("DangerButtonStyle") });
+            row.Children.Add(new Button { Content = "X", Padding = new Thickness(6, 2, 6, 2), Style = (Style)FindResource("DangerButtonStyle") });
             pnlFiles.Children.Add(row);
         }
 
@@ -356,7 +356,7 @@ public partial class MainWindow : Window
 
         // Confirm dialog
         var grpConfirm = new StackPanel { Orientation = Orientation.Horizontal };
-        grpConfirm.Children.Add(new TextBlock { Text = "Confirm dialog:", VerticalAlignment = Center, Margin = new Thickness(0, 0, 12, 0) });
+        grpConfirm.Children.Add(new TextBlock { Text = "Confirm dialog:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) });
         Button btnConfirm = new Button
         {
             Content = "Show Confirm", Name = "btnConfirm", Style = (Style)FindResource("PrimaryButtonStyle"),
@@ -374,7 +374,7 @@ public partial class MainWindow : Window
 
         // Error dialog
         var grpError = new StackPanel { Orientation = Orientation.Horizontal };
-        grpError.Children.Add(new TextBlock { Text = "Error dialog:", VerticalAlignment = Center, Margin = new Thickness(0, 0, 12, 0) });
+        grpError.Children.Add(new TextBlock { Text = "Error dialog:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) });
         Button btnError = new Button
         {
             Content = "Show Error", Name = "btnErrorDialog", Style = (Style)FindResource("DangerButtonStyle"),
@@ -388,7 +388,7 @@ public partial class MainWindow : Window
 
         // Information dialog
         var grpInfo = new StackPanel { Orientation = Orientation.Horizontal };
-        grpInfo.Children.Add(new TextBlock { Text = "Info dialog:", VerticalAlignment = Center, Margin = new Thickness(0, 0, 12, 0) });
+        grpInfo.Children.Add(new TextBlock { Text = "Info dialog:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) });
         Button btnInfo = new Button
         {
             Content = "Show Info", Name = "btnInfoDialog", Style = (Style)FindResource("PrimaryButtonStyle"),
@@ -424,7 +424,7 @@ public partial class MainWindow : Window
             content.Children.Add(txtInput);
 
             Button btnOk = new Button { Content = "OK", Style = (Style)FindResource("PrimaryButtonStyle"), MinWidth = 80, Margin = new Thickness(0, 0, 8, 0) };
-            btnCancel = new Button { Content = "Cancel", Padding = new Thickness(16, 6) };
+            btnCancel = new Button { Content = "Cancel", Padding = new Thickness(16, 6, 16, 6) };
             btnCancel.Click += (ss, ee) => win.Close();
             btnOk.Click += (ss, ee) => { win.DialogResult = true; win.Close(); };
 
@@ -502,7 +502,7 @@ public partial class MainWindow : Window
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
                 Foreground = i <= step ? Brushes.White : Brushes.Gray, FontWeight = FontWeights.Bold, FontSize = 14
             };
-            if (i > 1) pnlSteps.Children.Add(new Rectangle { Width = 40, Height = 2, Fill = Brushes.LightGray, Margin = new Thickness(4, 0) });
+            if (i > 1) pnlSteps.Children.Add(new Rectangle { Width = 40, Height = 2, Fill = Brushes.LightGray, Margin = new Thickness(4, 0, 4, 0) });
             pnlSteps.Children.Add(circle);
         }
 
@@ -547,7 +547,9 @@ public partial class MainWindow : Window
         {
             pnlContent.Children.Add(new TextBlock { Text = "Step 3: Review & Confirm", Style = (Style)FindResource("SectionHeaderStyle") });
 
-            var reviewPanel = new StackPanel { Background = Brushes.LightGray, Padding = new Thickness(16), CornerRadius = new CornerRadius(4), Margin = new Thickness(0, 0, 0, 16) };
+            var reviewBorder = new Border { Background = Brushes.LightGray, Padding = new Thickness(16), CornerRadius = new CornerRadius(4), Margin = new Thickness(0, 0, 0, 16) };
+            var reviewPanel = new StackPanel();
+            reviewBorder.Child = reviewPanel;
             reviewPanel.Children.Add(new TextBlock { Text = "Review your information below:", Margin = new Thickness(0, 0, 0, 12) });
             var txtSummary = new TextBlock
             {
@@ -555,7 +557,7 @@ public partial class MainWindow : Window
                 Foreground = Brushes.DimGray, FontSize = 13
             };
             reviewPanel.Children.Add(txtSummary);
-            pnlContent.Children.Add(reviewPanel);
+            pnlContent.Children.Add(reviewBorder);
         }
 
         // Buttons
@@ -563,7 +565,7 @@ public partial class MainWindow : Window
         {
             var btnPrev = new Button
             {
-                Content = "Previous", Padding = new Thickness(16, 6),
+                Content = "Previous", Padding = new Thickness(16, 6, 16, 6),
                 Margin = new Thickness(0, 0, 12, 0), Style = (Style)FindResource("PrimaryButtonStyle")
             };
             int prevStep = step - 1;
@@ -581,10 +583,10 @@ public partial class MainWindow : Window
         else
         {
             var btnSubmit = new Button { Content = "Submit", Style = (Style)FindResource("PrimaryButtonStyle"), MinWidth = 100 };
-            btnSubmit.Click += (s, e) => MessageBox.Show("Form submitted successfully!", "Done", MessageBoxButton.OK, MessageBoxImage.Success);
+            btnSubmit.Click += (s, e) => MessageBox.Show("Form submitted successfully!", "Done", MessageBoxButton.OK, MessageBoxImage.Information);
             pnlButtons.Children.Add(btnSubmit);
 
-            var btnReset = new Button { Content = "Reset", Padding = new Thickness(16, 6), Margin = new Thickness(16, 0, 0, 0) };
+            var btnReset = new Button { Content = "Reset", Padding = new Thickness(16, 6, 16, 6), Margin = new Thickness(16, 0, 0, 0) };
             btnReset.Click += (s, e) => RenderWizardStep(panel, pnlSteps, pnlContent, pnlButtons, 1);
             pnlButtons.Children.Add(btnReset);
         }
@@ -597,11 +599,9 @@ public partial class MainWindow : Window
 
 public class ToggleSwitch : CheckBox
 {
-    static ToggleSwitch()
-    {
-        DefaultStyleKeyProperty.OverrideMetadata(typeof(ToggleSwitch), new FrameworkPropertyMetadata(typeof(ToggleSwitch)));
-    }
-
+    // Inherits CheckBox's default template (renders as a checkbox) and its
+    // built-in CheckBoxAutomationPeer, so FlaUI/UIAutomation sees it as a toggle
+    // out of the box. No custom peer needed for this practice target.
     protected override void OnClick()
     {
         IsOn = !IsOn;
@@ -609,26 +609,4 @@ public class ToggleSwitch : CheckBox
     }
 
     public bool IsOn { get; set; }
-
-    protected override AutomationPeer OnCreateAutomationPeer() => new ToggleSwitchPeer(this);
-
-    private class ToggleSwitchPeer : CheckBoxAutomationPeer
-    {
-        public ToggleSwitchPeer(ToggleSwitch owner) : base(owner) { }
-        public override List<AutomationPeer> GetChildrenCore()
-        {
-            var peer = new SwitchAutomationPeer(this);
-            return new List<AutomationPeer> { peer };
-        }
-
-        private bool IsToggle => ((ToggleSwitch)Owner).IsOn;
-    }
-
-    private class SwitchAutomationPeer : AutomationPeer
-    {
-        private readonly ToggleSwitch _owner;
-        public SwitchAutomationPeer(ToggleSwitch owner) : base(owner) => _owner = owner;
-        protected override string GetNameCore() => _owner.Content?.ToString() ?? "Toggle";
-        protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Toggle;
-    }
 }

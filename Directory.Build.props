@@ -7,6 +7,8 @@
     <!-- No warnings for this demo -->
     <WarningLevel>4</WarningLevel>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- Allow cross-platform publish: build WPF (win-x64) from Linux SDK -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
 
   <ItemGroup>

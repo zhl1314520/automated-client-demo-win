@@ -1,0 +1,2 @@
+# 构建产物（Docker 导出的 Windows 可执行文件 + 原生 DLL）
+publish-win/
